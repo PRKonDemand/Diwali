@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PRK Calculator — Never Settle</title>
+  <title>PRK Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -699,6 +699,15 @@
       opacity: 1;
     }
 
+    .ns-brand-letter {
+      display: block;
+      color: #FFFFFF;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 86px;
+      line-height: 1;
+      letter-spacing: -0.08em;
+    }
+
     .ns-headline {
       position: relative;
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -942,17 +951,13 @@
     </aside>
 
     <!-- Iconic PRK "NEVER SETTLE" 1+= Easter Egg Overlay -->
-    <div class="never-settle-overlay" id="neverSettleOverlay" role="dialog" aria-modal="true" aria-label="Never Settle">
+    <div class="never-settle-overlay" id="neverSettleOverlay" role="dialog" aria-modal="true" aria-label="PRK">
       <div class="ns-bg-ring"></div>
       <div class="ns-bg-ring-2"></div>
       <div class="ns-logo-wrap" aria-hidden="true">
-        <svg width="86" height="86" viewBox="0 0 64 64" fill="none">
-          <path d="M10 14H44V20H16V48H44V34H50V54H10V14Z" fill="#FFFFFF"/>
-          <path d="M28.4 24.4H33.6V43H28.4V29.4H24.4V25.6L28.4 24.4Z" fill="#FFFFFF"/>
-          <path d="M46 8H52V14H58V20H52V26H46V20H40V14H46V8Z" fill="#FFFFFF"/>
-        </svg>
+        <span class="ns-brand-letter">P</span>
       </div>
-      <div class="ns-headline">NEVER<br />SETTLE</div>
+      <div class="ns-headline">PRK</div>
       <div class="ns-divider"></div>
       <div class="ns-sub">PRK</div>
       <button class="ns-dismiss-btn" id="btnDismissNS" type="button">Continue</button>
