@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OnePlus Calculator — Never Settle</title>
+  <title>PRK Calculator — Never Settle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --op-red: #EB0028;
@@ -159,6 +159,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      color: var(--op-red);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -0.08em;
     }
 
     .brand-title {
@@ -620,7 +625,7 @@
     }
 
     /* =====================================================
-       ICONIC ONEPLUS "NEVER SETTLE" 1+= FULL-SCREEN OVERLAY
+       ICONIC PRK "NEVER SETTLE" 1+= FULL-SCREEN OVERLAY
        ===================================================== */
     .never-settle-overlay {
       position: fixed;
@@ -816,19 +821,13 @@
   </style>
 </head>
 <body>
-  <main class="calc-shell" id="calcShell" aria-label="OnePlus Calculator">
+  <main class="calc-shell" id="calcShell" aria-label="PRK Calculator">
     <div class="calc-main">
     <!-- Top Header -->
     <header class="top-bar">
       <div class="brand-mark">
-        <span class="op-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-            <path d="M5 7H22V10H8V24H22V17H25V27H5V7Z" fill="#EB0028"/>
-            <path d="M14.2 12.2H16.8V21.5H14.2V14.7H12.2V12.8L14.2 12.2Z" fill="#EB0028"/>
-            <path d="M23 4H26V7H29V10H26V13H23V10H20V7H23V4Z" fill="#EB0028"/>
-          </svg>
-        </span>
-        <span class="brand-title">OnePlus</span>
+        <span class="op-badge" aria-hidden="true">P</span>
+        <span class="brand-title">PRK</span>
       </div>
 
       <div class="top-actions">
@@ -942,7 +941,7 @@
       </div>
     </aside>
 
-    <!-- Iconic OnePlus "NEVER SETTLE" 1+= Easter Egg Overlay -->
+    <!-- Iconic PRK "NEVER SETTLE" 1+= Easter Egg Overlay -->
     <div class="never-settle-overlay" id="neverSettleOverlay" role="dialog" aria-modal="true" aria-label="Never Settle">
       <div class="ns-bg-ring"></div>
       <div class="ns-bg-ring-2"></div>
@@ -955,7 +954,7 @@
       </div>
       <div class="ns-headline">NEVER<br />SETTLE</div>
       <div class="ns-divider"></div>
-      <div class="ns-sub">OnePlus</div>
+      <div class="ns-sub">PRK</div>
       <button class="ns-dismiss-btn" id="btnDismissNS" type="button">Continue</button>
     </div>
 
@@ -1036,7 +1035,7 @@
           const gain = audioCtx.createGain();
 
           if (type === 'easter') {
-            // Subtle warm OnePlus chime chord
+            // Subtle warm PRK chime chord
             const freqs = [523.25, 659.25, 783.99];
             freqs.forEach((f, idx) => {
               const o = audioCtx.createOscillator();
@@ -1312,11 +1311,11 @@
         }
       }
 
-      // Render display with OnePlus red operators & auto-scaling typography
+      // Render display with PRK red operators & auto-scaling typography
       function renderDisplay() {
         const expr = state.expression || '0';
 
-        // Highlight operators in OnePlus Red
+        // Highlight operators in PRK Red
         const safeHtml = expr
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
@@ -1381,7 +1380,7 @@
           .join('');
       }
 
-      // Trigger the Iconic OnePlus "Never Settle" 1+= Easter Egg
+      // Trigger the Iconic PRK "Never Settle" 1+= Easter Egg
       function triggerNeverSettle() {
         state.easterEggOpen = true;
         playClick('easter');
@@ -1533,7 +1532,7 @@
 
         const cleaned = state.expression.replace(/\s+/g, '');
 
-        // ICONIC ONEPLUS EASTER EGG: 1 + = -> NEVER SETTLE
+        // ICONIC PRK EASTER EGG: 1 + = -> NEVER SETTLE
         if (cleaned === '1+') {
           triggerNeverSettle();
           return;
