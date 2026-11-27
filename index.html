@@ -1,69 +1,1761 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080b12">
-<title>WallVision | TV Preview</title>
-<meta name="description" content="Preview different TV sizes on your wall using your phone camera. Adjust the screen size and calibrate the view.">
-<style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#111722;--panel2:#182231;--line:#283447;--muted:#98a6b9;--text:#f5f7fb;--accent:#8ab4ff;--accent2:#b8d2ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{border:0;cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;letter-spacing:-.5px;font-size:19px}.brand span{color:var(--accent)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}.intro{padding:8px 0 18px}.intro h1{font-size:clamp(27px,6vw,38px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 9px}.intro p{color:var(--muted);margin:0;max-width:540px}.stage{position:relative;aspect-ratio:4/5;max-height:66dvh;min-height:360px;background:#111923;border:1px solid var(--line);border-radius:24px;overflow:hidden;isolation:isolate}.stage video,.stage .camera-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.camera-placeholder{display:grid;place-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 38%,#26364b,#111923 65%)}.camera-placeholder .cam-icon{font-size:42px;margin-bottom:12px}.camera-placeholder p{color:#bac7d8;max-width:270px;margin:6px auto}.stage video{display:none}.stage.live video{display:block}.stage.live .camera-placeholder{display:none}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0005,transparent 22%,transparent 78%,#0007);z-index:2}.stage-top{position:absolute;z-index:5;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.status{background:#080b12b8;border:1px solid #ffffff24;border-radius:20px;padding:7px 10px;font-size:11px;backdrop-filter:blur(12px)}.tv{position:absolute;z-index:4;width:72%;aspect-ratio:16/9;left:14%;top:38%;transform:translateY(-50%);touch-action:none;filter:drop-shadow(0 12px 18px #0009);cursor:grab;user-select:none}.tv-frame{width:100%;height:100%;background:linear-gradient(145deg,#252a32,#050608 40%,#101318);border:clamp(3px,.8vw,7px) solid #080a0d;border-radius:5px;box-shadow:inset 0 0 0 1px #69717c,0 0 0 1px #ffffff24;position:relative;overflow:hidden}.tv-screen{position:absolute;inset:2px;background:radial-gradient(ellipse at 50% 45%,#284b73,#101c31 58%,#080e18);display:grid;place-items:center;overflow:hidden}.tv-screen:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff18,transparent 35%,#0004)}.screen-art{text-align:center;z-index:1}.screen-art b{font-size:clamp(13px,4vw,28px);letter-spacing:2px}.screen-art small{display:block;font-size:9px;letter-spacing:3px;color:#c2d9f8;margin-top:3px}.tv-led{position:absolute;bottom:-5px;left:50%;width:3px;height:3px;border-radius:50%;background:#8ab4ff;box-shadow:0 0 7px #8ab4ff}.tv-label{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:#080b12d9;border:1px solid #ffffff30;padding:5px 9px;border-radius:20px;color:white}.crosshair{position:absolute;z-index:3;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);opacity:.55;pointer-events:none}.crosshair:before,.crosshair:after{content:"";position:absolute;background:white}.crosshair:before{width:1px;height:24px;left:12px}.crosshair:after{height:1px;width:24px;top:12px}.stage-help{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#080b12b8;border:1px solid #ffffff25;border-radius:20px;padding:7px 11px;font-size:11px;color:#e6edf7}.actions{display:flex;gap:9px;margin:13px 0}.btn{flex:1;padding:13px 12px;border-radius:14px;background:var(--panel2);font-weight:650}.btn.primary{background:#dce9ff;color:#0a1423}.btn:disabled{opacity:.45}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:13px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panel h2{font-size:16px;margin:0;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted)}.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.size{padding:11px 4px;border-radius:12px;background:#1a2432;border:1px solid transparent;font-weight:700}.size small{display:block;font-size:10px;color:var(--muted);font-weight:500}.size.active{border-color:var(--accent);background:#20334d;color:#d8e7ff}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.field input,.field select{width:100%;background:#0b111b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.field input:focus{border-color:var(--accent)}.measure-note{font-size:12px;color:var(--muted);margin:11px 0 0}.measure-value{font-weight:700;color:var(--accent2)}.range{width:100%;accent-color:var(--accent)}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{background:#0b111b;border-radius:12px;padding:11px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{font-size:14px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px 0}.toast{position:fixed;z-index:20;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);opacity:0;transition:.2s;background:#e6efff;color:#101827;padding:10px 15px;border-radius:20px;font-size:13px;font-weight:650;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
-@media(min-width:620px){.stage{aspect-ratio:16/10;max-height:520px}.tv{width:58%;left:21%}.intro{padding-top:15px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OnePlus Calculator — Never Settle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --op-red: #EB0028;
+      --op-red-hover: #FF1740;
+      --op-red-active: #C80022;
+      --op-red-glow: rgba(235, 0, 40, 0.38);
+
+      /* Dark Theme (OxygenOS AMOLED) */
+      --page-bg: #08080A;
+      --page-glow: radial-gradient(circle at 50% 0%, rgba(235, 0, 40, 0.12), transparent 58%);
+      --shell-bg: #000000;
+      --shell-border: rgba(255, 255, 255, 0.09);
+      --shell-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --display-bg: #000000;
+      --keypad-bg: #0A0A0C;
+      --divider: rgba(255, 255, 255, 0.07);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.56);
+      --text-muted: rgba(255, 255, 255, 0.34);
+
+      --key-num-bg: #1B1B1E;
+      --key-num-hover: #26262A;
+      --key-num-active: #323238;
+      --key-num-text: #FFFFFF;
+
+      --key-op-bg: #26262A;
+      --key-op-hover: #333339;
+      --key-op-active: #404048;
+      --key-op-text: #FFFFFF;
+
+      --key-fn-bg: #26262A;
+      --key-fn-hover: #333339;
+      --key-fn-text: #EB0028;
+
+      --key-sci-bg: #141417;
+      --key-sci-hover: #222227;
+      --key-sci-text: rgba(255, 255, 255, 0.84);
+
+      --icon-btn-bg: rgba(255, 255, 255, 0.06);
+      --icon-btn-hover: rgba(255, 255, 255, 0.12);
+      --drawer-bg: rgba(14, 14, 17, 0.98);
+      --toast-bg: #242428;
+      --toast-text: #FFFFFF;
+    }
+
+    [data-theme="light"] {
+      --page-bg: #EFEFF2;
+      --page-glow: radial-gradient(circle at 50% 0%, rgba(235, 0, 40, 0.08), transparent 55%);
+      --shell-bg: #FFFFFF;
+      --shell-border: rgba(0, 0, 0, 0.08);
+      --shell-shadow: 0 24px 70px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      --display-bg: #FFFFFF;
+      --keypad-bg: #F7F7F9;
+      --divider: rgba(0, 0, 0, 0.07);
+
+      --text-primary: #111113;
+      --text-secondary: rgba(17, 17, 19, 0.55);
+      --text-muted: rgba(17, 17, 19, 0.35);
+
+      --key-num-bg: #FFFFFF;
+      --key-num-hover: #F0F0F3;
+      --key-num-active: #E4E4E8;
+      --key-num-text: #111113;
+
+      --key-op-bg: #EBEBEF;
+      --key-op-hover: #DFDFE5;
+      --key-op-active: #D2D2DA;
+      --key-op-text: #111113;
+
+      --key-fn-bg: #EBEBEF;
+      --key-fn-hover: #DFDFE5;
+      --key-fn-text: #EB0028;
+
+      --key-sci-bg: #EFEFF3;
+      --key-sci-hover: #E2E2E8;
+      --key-sci-text: #2A2A2E;
+
+      --icon-btn-bg: rgba(0, 0, 0, 0.05);
+      --icon-btn-hover: rgba(0, 0, 0, 0.10);
+      --drawer-bg: rgba(255, 255, 255, 0.98);
+      --toast-bg: #18181B;
+      --toast-text: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--page-bg);
+      background-image: var(--page-glow);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Calculator Phone/App Frame */
+    .calc-shell {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      min-height: 680px;
+      max-height: 92vh;
+      background: var(--shell-bg);
+      border-radius: 34px;
+      border: 1px solid var(--shell-border);
+      box-shadow: var(--shell-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .calc-shell.sci-open {
+      max-width: 430px;
+    }
+
+    /* Top Bar — OxygenOS Burdenless Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 8px;
+      background: var(--display-bg);
+      z-index: 5;
+      transition: background-color 0.3s ease;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .op-badge {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--icon-btn-bg);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--icon-btn-hover);
+      color: var(--text-primary);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.active {
+      color: var(--op-red);
+      background: rgba(235, 0, 40, 0.14);
+    }
+
+    /* Display Area */
+    .display-area {
+      flex: 1;
+      min-height: 188px;
+      background: var(--display-bg);
+      padding: 12px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .angle-pill {
+      position: absolute;
+      top: 6px;
+      left: 22px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--icon-btn-bg);
+      color: var(--text-secondary);
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .calc-shell.sci-open .angle-pill {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .angle-pill:hover {
+      color: var(--op-red);
+    }
+
+    .prev-expression {
+      width: 100%;
+      text-align: right;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+      min-height: 22px;
+      margin-bottom: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .expression-display {
+      width: 100%;
+      text-align: right;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      scrollbar-width: none;
+      transition: font-size 0.16s ease, color 0.2s ease;
+    }
+
+    .expression-display::-webkit-scrollbar {
+      display: none;
+    }
+
+    .expression-display .op-char {
+      color: var(--op-red);
+      font-weight: 400;
+      padding: 0 2px;
+    }
+
+    .preview-display {
+      width: 100%;
+      text-align: right;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      min-height: 34px;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .preview-display.error-text {
+      color: var(--op-red);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    /* Subtle Divider */
+    .keypad-divider {
+      height: 1px;
+      background: var(--divider);
+      width: 100%;
+    }
+
+    /* Keypad Container */
+    .keypad-wrapper {
+      background: var(--keypad-bg);
+      padding: 16px 18px 22px;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Scientific Panel */
+    .sci-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-bottom: 0;
+      transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-bottom 0.25s ease;
+    }
+
+    .calc-shell.sci-open .sci-grid {
+      max-height: 112px;
+      opacity: 1;
+      margin-bottom: 12px;
+    }
+
+    .sci-key {
+      height: 40px;
+      border-radius: 14px;
+      border: none;
+      background: var(--key-sci-bg);
+      color: var(--key-sci-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+    }
+
+    .sci-key:hover {
+      background: var(--key-sci-hover);
+      color: var(--text-primary);
+    }
+
+    .sci-key:active {
+      transform: scale(0.92);
+    }
+
+    /* Main 4x5 Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .calc-key {
+      position: relative;
+      height: 68px;
+      border-radius: 24px;
+      border: none;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .calc-key:active,
+    .calc-key.pressed {
+      transform: scale(0.92);
+    }
+
+    .key-num {
+      background: var(--key-num-bg);
+      color: var(--key-num-text);
+    }
+
+    .key-num:hover {
+      background: var(--key-num-hover);
+    }
+
+    .key-num:active,
+    .key-num.pressed {
+      background: var(--key-num-active);
+    }
+
+    .key-op {
+      background: var(--key-op-bg);
+      color: var(--key-op-text);
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .key-op:hover {
+      background: var(--key-op-hover);
+    }
+
+    .key-op:active,
+    .key-op.pressed {
+      background: var(--key-op-active);
+    }
+
+    .key-fn {
+      background: var(--key-fn-bg);
+      color: var(--key-fn-text);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .key-fn:hover {
+      background: var(--key-fn-hover);
+    }
+
+    .key-fn-neutral {
+      background: var(--key-op-bg);
+      color: var(--text-primary);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .key-fn-neutral:hover {
+      background: var(--key-op-hover);
+    }
+
+    .key-eq {
+      background: var(--op-red);
+      color: #FFFFFF;
+      font-size: 32px;
+      font-weight: 500;
+      box-shadow: 0 8px 22px var(--op-red-glow);
+    }
+
+    .key-eq:hover {
+      background: var(--op-red-hover);
+      box-shadow: 0 10px 26px rgba(235, 0, 40, 0.48);
+    }
+
+    .key-eq:active,
+    .key-eq.pressed {
+      background: var(--op-red-active);
+      transform: scale(0.92);
+    }
+
+    /* History Drawer */
+    .history-drawer {
+      position: absolute;
+      inset: 0;
+      background: var(--drawer-bg);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      backdrop-filter: blur(16px);
+    }
+
+    .history-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .drawer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      color: var(--op-red);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background-color 0.18s ease;
+    }
+
+    .text-btn:hover {
+      background: rgba(235, 0, 40, 0.12);
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    .history-item {
+      width: 100%;
+      text-align: right;
+      background: var(--icon-btn-bg);
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .history-item:hover {
+      border-color: rgba(235, 0, 40, 0.35);
+      background: var(--icon-btn-hover);
+    }
+
+    .history-item:active {
+      transform: scale(0.98);
+    }
+
+    .history-expr {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .history-res {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================
+       ICONIC ONEPLUS "NEVER SETTLE" 1+= EASTER EGG OVERLAY
+       ===================================================== */
+    .never-settle-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: var(--op-red);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      text-align: center;
+      clip-path: circle(0% at 84% 88%);
+      opacity: 0;
+      pointer-events: none;
+      transition: clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      overflow: hidden;
+    }
+
+    .never-settle-overlay.active {
+      clip-path: circle(150% at 84% 88%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Subtle geometric OnePlus red light sheen */
+    .ns-bg-ring {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      transform: scale(0.6);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, opacity 0.7s ease 0.12s;
+    }
+
+    .never-settle-overlay.active .ns-bg-ring {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+
+    .ns-bg-ring-2 {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      transform: scale(0.5);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.18s, opacity 0.6s ease 0.18s;
+    }
+
+    .never-settle-overlay.active .ns-bg-ring-2 {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .ns-logo-wrap {
+      position: relative;
+      margin-bottom: 28px;
+      transform: translateY(22px) scale(0.88);
+      opacity: 0;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s, opacity 0.45s ease 0.22s;
+    }
+
+    .never-settle-overlay.active .ns-logo-wrap {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .ns-headline {
+      position: relative;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1.14;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      transform: translateY(24px);
+      opacity: 0;
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.32s, opacity 0.45s ease 0.32s;
+    }
+
+    .never-settle-overlay.active .ns-headline {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .ns-divider {
+      width: 44px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 20px auto;
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.44s;
+    }
+
+    .never-settle-overlay.active .ns-divider {
+      transform: scaleX(1);
+    }
+
+    .ns-sub {
+      position: relative;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 0.5s ease 0.48s, opacity 0.45s ease 0.48s;
+    }
+
+    .never-settle-overlay.active .ns-sub {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .ns-dismiss-btn {
+      position: absolute;
+      bottom: 34px;
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease 0.56s, transform 0.45s ease 0.56s, background-color 0.2s ease;
+    }
+
+    .never-settle-overlay.active .ns-dismiss-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ns-dismiss-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 8px;
+      }
+      .calc-shell {
+        border-radius: 28px;
+        min-height: 620px;
+      }
+      .calc-key {
+        height: 62px;
+        border-radius: 20px;
+        font-size: 24px;
+      }
+      .main-grid {
+        gap: 10px;
+      }
+      .expression-display {
+        font-size: 46px;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="app">
-<header class="top"><div class="brand">WALL<span>VISION</span></div><div class="tag">TV PREVIEW</div></header>
-<section class="intro"><h1>Preview a TV on your wall<br>before you buy.</h1><p>Use your camera to place a TV preview on your wall. Set the wall dimensions to adjust its on-screen size.</p></section>
-<section class="stage" id="stage" aria-label="Camera preview">
-<video id="camera" autoplay playsinline muted></video>
-<div class="camera-placeholder" id="placeholder"><div><div class="cam-icon">▣</div><strong>Preview a TV on your wall.</strong><p>Start the camera, point it at a wall, and move the TV preview into place.</p></div></div>
-<div class="stage-top"><span class="status" id="cameraStatus">CAMERA OFF</span><span class="status">CAMERA PREVIEW</span></div>
-<div class="crosshair"></div>
-<div class="tv" id="tv" aria-label="Drag to move the TV preview"><div class="tv-frame"><div class="tv-screen"><div class="screen-art"><b>WALLVISION</b><small>TV SIZE PREVIEW</small></div></div></div><i class="tv-led"></i><div class="tv-label" id="tvLabel">43″ TV · 95.2 × 53.5 cm</div></div>
-<div class="stage-help" id="stageHelp">Drag the TV to move it</div>
-</section>
-<div class="actions"><button class="btn primary" id="cameraBtn">Start camera</button><button class="btn" id="flipBtn" disabled>Flip camera</button></div>
-<section class="panel">
-<div class="panel-head"><h2>Choose TV size</h2><span class="sub">16:9 screen ratio</span></div>
-<div class="sizes" id="sizes">
-<button class="size" data-size="32">32″<small>Small</small></button><button class="size" data-size="40">40″<small>Standard</small></button><button class="size active" data-size="43">43″<small>Standard</small></button><button class="size" data-size="50">50″<small>Large</small></button><button class="size" data-size="55">55″<small>Large</small></button><button class="size" data-size="65">65″<small>Extra large</small></button><button class="size" data-size="75">75″<small>Extra large</small></button><button class="size" data-size="85">85″<small>Extra large</small></button>
-</div>
-<div class="metric-grid"><div class="metric"><small>TV WIDTH</small><b id="widthMetric">95.2 cm</b></div><div class="metric"><small>TV HEIGHT</small><b id="heightMetric">53.5 cm</b></div><div class="metric"><small>DIAGONAL</small><b id="diagonalMetric">109.2 cm</b></div></div>
-</section>
-<section class="panel">
-<div class="panel-head"><h2>Wall calibration</h2><span class="sub">Set the wall size</span></div>
-<div class="field-row"><div class="field"><label for="wallWidth">Wall width (cm)</label><input id="wallWidth" type="number" min="30" max="2000" value="300" inputmode="decimal"></div><div class="field"><label for="wallHeight">Wall height (cm)</label><input id="wallHeight" type="number" min="30" max="1500" value="240" inputmode="decimal"></div></div>
-<p class="measure-note">Set the percentage of wall width visible in the camera view:</p>
-<input class="range" id="visibleWall" type="range" min="20" max="100" value="85">
-<div class="sub"><span id="visibleLabel">85%</span> of the wall width is visible in the camera view</div>
-<div class="field" style="margin-top:14px"><label for="placementScale">Scale adjustment</label><input class="range" id="placementScale" type="range" min="50" max="150" value="100"></div>
-<p class="measure-note">Estimated TV width: <span class="measure-value" id="scaleReadout">95.2 cm</span>. For a closer estimate, face the wall directly and enter its measured width.</p>
-</section>
-<p class="notice">This preview places a TV overlay on the camera image. It does not track the TV position in 3D space as you move. Camera access requires HTTPS and your permission. TV cabinet dimensions vary by model.</p>
-</main>
-<div class="toast" id="toast"></div>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const stage=$('stage'),video=$('camera'),tv=$('tv'),cameraBtn=$('cameraBtn'),flipBtn=$('flipBtn');
-let stream=null,facing='environment',diagonal=43,drag=null;
-const dims=d=>({w:d*2.54*0.8,h:d*2.54*0.45});
-function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2300)}
-function updateSize(){const d=dims(diagonal),w=d.w.toFixed(1),h=d.h.toFixed(1);$('widthMetric').textContent=w+' cm';$('heightMetric').textContent=h+' cm';$('diagonalMetric').textContent=(diagonal*2.54).toFixed(1)+' cm';$('tvLabel').textContent=diagonal+'″ TV · '+w+' × '+h+' cm';$('scaleReadout').textContent=w+' cm';const wall=Number($('wallWidth').value)||300,visible=Number($('visibleWall').value)/100,scale=Number($('placementScale').value)/100;const stageWidth=stage.clientWidth;const visibleCm=wall*visible;const px=stageWidth*(d.w/visibleCm)*scale;tv.style.width=Math.max(24,Math.min(stageWidth*.94,px))+'px';const active=tv.style.width;document.querySelectorAll('.size').forEach(b=>b.classList.toggle('active',Number(b.dataset.size)===diagonal));$('visibleLabel').textContent=$('visibleWall').value+'%'}
-document.querySelectorAll('.size').forEach(b=>b.addEventListener('click',()=>{diagonal=Number(b.dataset.size);updateSize()}));
-['wallWidth','wallHeight','visibleWall','placementScale'].forEach(id=>$(id).addEventListener('input',updateSize));
-async function startCamera(){if(!navigator.mediaDevices?.getUserMedia){toast('Camera is not available. Open this page in a supported browser over HTTPS.');return}try{if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}}});video.srcObject=stream;await video.play();stage.classList.add('live');$('cameraStatus').textContent='CAMERA LIVE';cameraBtn.textContent='Stop camera';flipBtn.disabled=false;$('stageHelp').textContent='Drag the TV to move it';toast('Camera is ready. Point it at your wall.');}catch(e){toast(e.name==='NotAllowedError'?'Camera permission was denied. Allow access in your browser settings.':'Could not start the camera. Check your browser permissions.');}}
-function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;stage.classList.remove('live');$('cameraStatus').textContent='CAMERA OFF';cameraBtn.textContent='Start camera';flipBtn.disabled=true}
-cameraBtn.addEventListener('click',()=>stream?stopCamera():startCamera());
-flipBtn.addEventListener('click',()=>{facing=facing==='environment'?'user':'environment';startCamera()});
-tv.addEventListener('pointerdown',e=>{if(e.target.closest('.tv-label')){}const r=tv.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};tv.setPointerCapture(e.pointerId);tv.style.cursor='grabbing';e.preventDefault()});
-tv.addEventListener('pointermove',e=>{if(!drag)return;const r=stage.getBoundingClientRect();let x=e.clientX-r.left-drag.x,y=e.clientY-r.top-drag.y;x=Math.max(0,Math.min(r.width-tv.offsetWidth,x));y=Math.max(0,Math.min(r.height-tv.offsetHeight,y));tv.style.left=x+'px';tv.style.top=y+'px';tv.style.transform='none'});
-function endDrag(){drag=null;tv.style.cursor='grab'}tv.addEventListener('pointerup',endDrag);tv.addEventListener('pointercancel',endDrag);
-new ResizeObserver(updateSize).observe(stage);
-window.addEventListener('beforeunload',stopCamera);
-updateSize();
-})();
-</script>
-</body></html>
+  <main class="calc-shell" id="calcShell" aria-label="OnePlus Calculator">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="op-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M5 7H22V10H8V24H22V17H25V27H5V7Z" fill="#EB0028"/>
+            <path d="M14.2 12.2H16.8V21.5H14.2V14.7H12.2V12.8L14.2 12.2Z" fill="#EB0028"/>
+            <path d="M23 4H26V7H29V10H26V13H23V10H20V7H23V4Z" fill="#EB0028"/>
+          </svg>
+        </span>
+        <span class="brand-title">OnePlus</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="btnHistory" type="button" title="Calculation History" aria-label="Calculation History">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15.5 14"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSci" type="button" title="Scientific Mode" aria-label="Toggle Scientific Mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16"/>
+            <path d="M7 15c1.5-6 3.5-9 5-9s3.5 3 5 9"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSound" type="button" title="Tactile Sound" aria-label="Toggle Tactile Sound">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="soundIcon">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" type="button" title="Switch Theme" aria-label="Switch Light or Dark Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Display -->
+    <section class="display-area" id="displayArea" title="Click to copy result">
+      <button class="angle-pill" id="btnAngle" type="button">DEG</button>
+      <div class="prev-expression" id="prevExpression"></div>
+      <div class="expression-display" id="expressionDisplay" aria-live="polite">0</div>
+      <div class="preview-display" id="previewDisplay"></div>
+    </section>
+
+    <div class="keypad-divider"></div>
+
+    <!-- Keypad -->
+    <section class="keypad-wrapper">
+      <!-- Expandable Scientific Row -->
+      <div class="sci-grid" id="sciGrid" aria-label="Scientific Functions">
+        <button class="sci-key" type="button" data-sci="sin(">sin</button>
+        <button class="sci-key" type="button" data-sci="cos(">cos</button>
+        <button class="sci-key" type="button" data-sci="tan(">tan</button>
+        <button class="sci-key" type="button" data-sci="log(">log</button>
+        <button class="sci-key" type="button" data-sci="ln(">ln</button>
+
+        <button class="sci-key" type="button" data-sci="√(">√</button>
+        <button class="sci-key" type="button" data-sci="^">xʸ</button>
+        <button class="sci-key" type="button" data-sci="π">π</button>
+        <button class="sci-key" type="button" data-sci="(">(</button>
+        <button class="sci-key" type="button" data-sci=")">)</button>
+      </div>
+
+      <!-- Standard OxygenOS 4x5 Grid -->
+      <div class="main-grid" id="mainGrid">
+        <button class="calc-key key-fn" type="button" data-action="clear">AC</button>
+        <button class="calc-key key-fn-neutral" type="button" data-action="backspace" aria-label="Backspace">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
+        <button class="calc-key key-op" type="button" data-value="%">%</button>
+        <button class="calc-key key-op" type="button" data-value="÷">÷</button>
+
+        <button class="calc-key key-num" type="button" data-value="7">7</button>
+        <button class="calc-key key-num" type="button" data-value="8">8</button>
+        <button class="calc-key key-num" type="button" data-value="9">9</button>
+        <button class="calc-key key-op" type="button" data-value="×">×</button>
+
+        <button class="calc-key key-num" type="button" data-value="4">4</button>
+        <button class="calc-key key-num" type="button" data-value="5">5</button>
+        <button class="calc-key key-num" type="button" data-value="6">6</button>
+        <button class="calc-key key-op" type="button" data-value="−">−</button>
+
+        <button class="calc-key key-num" type="button" data-value="1">1</button>
+        <button class="calc-key key-num" type="button" data-value="2">2</button>
+        <button class="calc-key key-num" type="button" data-value="3">3</button>
+        <button class="calc-key key-op" type="button" data-value="+">+</button>
+
+        <button class="calc-key key-num" type="button" data-action="sign">+/−</button>
+        <button class="calc-key key-num" type="button" data-value="0">0</button>
+        <button class="calc-key key-num" type="button" data-value=".">.</button>
+        <button class="calc-key key-eq" type="button" data-action="equals" id="btnEquals">=</button>
+      </div>
+    </section>
+
+    <!-- History Drawer -->
+    <aside class="history-drawer" id="historyDrawer" aria-label="History">
+      <div class="drawer-header">
+        <span class="drawer-title">History</span>
+        <div class="drawer-actions">
+          <button class="text-btn" id="btnClearHistory" type="button">Clear</button>
+          <button class="icon-btn" id="btnCloseHistory" type="button" aria-label="Close History">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No calculations yet.<br />Your recent results will appear here.</div>
+      </div>
+    </aside>
+
+    <!-- Iconic OnePlus "NEVER SETTLE" 1+= Easter Egg Overlay -->
+    <div class="never-settle-overlay" id="neverSettleOverlay" role="dialog" aria-modal="true" aria-label="Never Settle">
+      <div class="ns-bg-ring"></div>
+      <div class="ns-bg-ring-2"></div>
+      <div class="ns-logo-wrap" aria-hidden="true">
+        <svg width="86" height="86" viewBox="0 0 64 64" fill="none">
+          <path d="M10 14H44V20H16V48H44V34H50V54H10V14Z" fill="#FFFFFF"/>
+          <path d="M28.4 24.4H33.6V43H28.4V29.4H24.4V25.6L28.4 24.4Z" fill="#FFFFFF"/>
+          <path d="M46 8H52V14H58V20H52V26H46V20H40V14H46V8Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="ns-headline">NEVER<br />SETTLE</div>
+      <div class="ns-divider"></div>
+      <div class="ns-sub">OnePlus</div>
+      <button class="ns-dismiss-btn" id="btnDismissNS" type="button">Continue</button>
+    </div>
+
+    <!-- Subtle OxygenOS Toast -->
+    <div class="toast" id="toast">Copied</div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM elements
+      const calcShell = document.getElementById('calcShell');
+      const expressionDisplay = document.getElementById('expressionDisplay');
+      const previewDisplay = document.getElementById('previewDisplay');
+      const prevExpression = document.getElementById('prevExpression');
+      const displayArea = document.getElementById('displayArea');
+      const mainGrid = document.getElementById('mainGrid');
+      const sciGrid = document.getElementById('sciGrid');
+
+      const btnHistory = document.getElementById('btnHistory');
+      const btnCloseHistory = document.getElementById('btnCloseHistory');
+      const btnClearHistory = document.getElementById('btnClearHistory');
+      const historyDrawer = document.getElementById('historyDrawer');
+      const historyList = document.getElementById('historyList');
+
+      const btnSci = document.getElementById('btnSci');
+      const btnAngle = document.getElementById('btnAngle');
+      const btnSound = document.getElementById('btnSound');
+      const soundIcon = document.getElementById('soundIcon');
+      const btnTheme = document.getElementById('btnTheme');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const neverSettleOverlay = document.getElementById('neverSettleOverlay');
+      const btnDismissNS = document.getElementById('btnDismissNS');
+      const toast = document.getElementById('toast');
+
+      // App State
+      const state = {
+        expression: '',
+        lastEvaluatedExpr: '',
+        justEvaluated: false,
+        angleMode: 'DEG', // 'DEG' | 'RAD'
+        soundEnabled: true,
+        theme: 'dark',
+        sciOpen: false,
+        easterEggOpen: false,
+        history: []
+      };
+
+      const OPERATORS = ['+', '−', '×', '÷', '^'];
+
+      // Load saved theme preference safely
+      try {
+        const savedTheme = localStorage.getItem('op_calc_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          state.theme = savedTheme;
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      // Subtle Web Audio tactile tick (OxygenOS haptic-style click)
+      let audioCtx = null;
+      function playClick(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          if (type === 'easter') {
+            // Subtle warm OnePlus chime chord
+            const freqs = [523.25, 659.25, 783.99];
+            freqs.forEach((f, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(f, now + idx * 0.055);
+              g.gain.setValueAtTime(0.001, now + idx * 0.055);
+              g.gain.exponentialRampToValueAtTime(0.07, now + idx * 0.055 + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + 0.55);
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.start(now + idx * 0.055);
+              o.stop(now + idx * 0.055 + 0.6);
+            });
+            return;
+          }
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(type === 'eq' ? 420 : type === 'op' ? 320 : 240, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.028);
+
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+        } catch (e) {
+          // Audio unavailable
+        }
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 1600);
+      }
+
+      // Format number for display
+      function formatNumber(num) {
+        if (!Number.isFinite(num)) return null;
+        if (Math.abs(num) === 0) return '0';
+        const abs = Math.abs(num);
+        if (abs >= 1e12 || (abs > 0 && abs < 1e-7)) {
+          return num.toExponential(6).replace(/\.?0+e/, 'e');
+        }
+        // Round floating point noise (e.g. 0.1 + 0.2 = 0.3)
+        const rounded = parseFloat(num.toPrecision(12));
+        const str = String(rounded);
+        const parts = str.split('.');
+        const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+      }
+
+      function stripCommas(str) {
+        return str.replace(/,/g, '');
+      }
+
+      // Safe Mathematical Parser (Tokenizer + Recursive Descent)
+      function evaluateExpression(rawExpr) {
+        if (!rawExpr || !rawExpr.trim()) return { ok: false, empty: true };
+
+        let expr = rawExpr
+          .replace(/,/g, '')
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-');
+
+        // Auto-close unbalanced parentheses for smooth live preview
+        let openCount = 0;
+        for (let i = 0; i < expr.length; i++) {
+          if (expr[i] === '(') openCount++;
+          else if (expr[i] === ')') openCount--;
+        }
+        if (openCount > 0) {
+          expr += ')'.repeat(openCount);
+        }
+
+        // Tokenize
+        const tokens = [];
+        let i = 0;
+        while (i < expr.length) {
+          const ch = expr[i];
+          if (ch === ' ') {
+            i++;
+            continue;
+          }
+          if (/[0-9.]/.test(ch)) {
+            let numStr = '';
+            let dotCount = 0;
+            while (i < expr.length && /[0-9.]/.test(expr[i])) {
+              if (expr[i] === '.') dotCount++;
+              if (dotCount > 1) return { ok: false, error: 'Invalid number' };
+              numStr += expr[i++];
+            }
+            if (numStr === '.') return { ok: false, error: 'Invalid number' };
+            tokens.push({ type: 'NUM', value: parseFloat(numStr) });
+            continue;
+          }
+          if (ch === 'π') {
+            tokens.push({ type: 'NUM', value: Math.PI });
+            i++;
+            continue;
+          }
+          if (ch === '√') {
+            tokens.push({ type: 'FUNC', value: 'sqrt' });
+            i++;
+            continue;
+          }
+          if (/[a-z]/i.test(ch)) {
+            let name = '';
+            while (i < expr.length && /[a-z]/i.test(expr[i])) {
+              name += expr[i++];
+            }
+            const lower = name.toLowerCase();
+            if (['sin', 'cos', 'tan', 'log', 'ln'].includes(lower)) {
+              tokens.push({ type: 'FUNC', value: lower });
+              continue;
+            }
+            return { ok: false, error: 'Invalid function' };
+          }
+          if ('+-*/^()%'.includes(ch)) {
+            tokens.push({ type: 'OP', value: ch });
+            i++;
+            continue;
+          }
+          return { ok: false, error: 'Invalid input' };
+        }
+
+        // Insert implicit multiplication (e.g., 2π, 2(3), (2)(3), 2sin(30))
+        const expanded = [];
+        for (let t = 0; t < tokens.length; t++) {
+          const cur = tokens[t];
+          const prev = expanded[expanded.length - 1];
+          if (prev) {
+            const prevEndsValue =
+              prev.type === 'NUM' ||
+              (prev.type === 'OP' && (prev.value === ')' || prev.value === '%'));
+            const curStartsValue =
+              cur.type === 'NUM' ||
+              cur.type === 'FUNC' ||
+              (cur.type === 'OP' && cur.value === '(');
+            if (prevEndsValue && curStartsValue) {
+              expanded.push({ type: 'OP', value: '*' });
+            }
+          }
+          expanded.push(cur);
+        }
+
+        let pos = 0;
+        function peek() { return expanded[pos]; }
+        function consume() { return expanded[pos++]; }
+
+        function parseAddSub() {
+          let left = parseMulDiv();
+          while (peek() && peek().type === 'OP' && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const right = parseMulDiv();
+            left = op === '+' ? left + right : left - right;
+          }
+          return left;
+        }
+
+        function parseMulDiv() {
+          let left = parsePower();
+          while (peek() && peek().type === 'OP' && (peek().value === '*' || peek().value === '/')) {
+            const op = consume().value;
+            const right = parsePower();
+            if (op === '/') {
+              if (right === 0) throw new Error("Can't divide by 0");
+              left = left / right;
+            } else {
+              left = left * right;
+            }
+          }
+          return left;
+        }
+
+        function parsePower() {
+          let base = parseUnary();
+          if (peek() && peek().type === 'OP' && peek().value === '^') {
+            consume();
+            const exp = parsePower();
+            return Math.pow(base, exp);
+          }
+          return base;
+        }
+
+        function parseUnary() {
+          if (peek() && peek().type === 'OP' && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const val = parseUnary();
+            return op === '-' ? -val : val;
+          }
+          return parsePostfix();
+        }
+
+        function parsePostfix() {
+          let val = parsePrimary();
+          while (peek() && peek().type === 'OP' && peek().value === '%') {
+            consume();
+            val = val / 100;
+          }
+          return val;
+        }
+
+        function parsePrimary() {
+          const tok = peek();
+          if (!tok) throw new Error('Incomplete');
+
+          if (tok.type === 'NUM') {
+            consume();
+            return tok.value;
+          }
+
+          if (tok.type === 'FUNC') {
+            const fn = consume().value;
+            const arg = parseUnary();
+            const rad = state.angleMode === 'DEG' ? (arg * Math.PI) / 180 : arg;
+            switch (fn) {
+              case 'sin': return Math.abs(Math.sin(rad)) < 1e-15 ? 0 : Math.sin(rad);
+              case 'cos': return Math.abs(Math.cos(rad)) < 1e-15 ? 0 : Math.cos(rad);
+              case 'tan': {
+                if (Math.abs(Math.cos(rad)) < 1e-14) throw new Error('Undefined');
+                return Math.tan(rad);
+              }
+              case 'log': {
+                if (arg <= 0) throw new Error('Invalid domain');
+                return Math.log10(arg);
+              }
+              case 'ln': {
+                if (arg <= 0) throw new Error('Invalid domain');
+                return Math.log(arg);
+              }
+              case 'sqrt': {
+                if (arg < 0) throw new Error('Invalid domain');
+                return Math.sqrt(arg);
+              }
+              default: throw new Error('Unknown function');
+            }
+          }
+
+          if (tok.type === 'OP' && tok.value === '(') {
+            consume();
+            const val = parseAddSub();
+            if (!peek() || peek().type !== 'OP' || peek().value !== ')') {
+              throw new Error('Missing parenthesis');
+            }
+            consume();
+            return val;
+          }
+
+          throw new Error('Syntax error');
+        }
+
+        try {
+          const result = parseAddSub();
+          if (pos !== expanded.length) {
+            return { ok: false, error: 'Syntax error' };
+          }
+          if (!Number.isFinite(result)) {
+            return { ok: false, error: 'Out of range' };
+          }
+          return { ok: true, value: result };
+        } catch (err) {
+          return { ok: false, error: err.message || 'Error' };
+        }
+      }
+
+      // Render display with OnePlus red operators & auto-scaling typography
+      function renderDisplay() {
+        const expr = state.expression || '0';
+
+        // Highlight operators in OnePlus Red
+        const safeHtml = expr
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/([+−×÷^%])/g, '<span class="op-char">$1</span>');
+
+        expressionDisplay.innerHTML = safeHtml;
+
+        // Dynamic font sizing (OxygenOS smooth scale-down for long expressions)
+        const len = expr.length;
+        if (len <= 8) {
+          expressionDisplay.style.fontSize = '54px';
+        } else if (len <= 12) {
+          expressionDisplay.style.fontSize = '42px';
+        } else if (len <= 17) {
+          expressionDisplay.style.fontSize = '32px';
+        } else {
+          expressionDisplay.style.fontSize = '25px';
+        }
+
+        // Scroll right so newest digit is always visible
+        expressionDisplay.scrollLeft = expressionDisplay.scrollWidth;
+
+        prevExpression.textContent = state.lastEvaluatedExpr;
+
+        // Live preview (only when expression contains an operator or function, and not just evaluated)
+        previewDisplay.classList.remove('error-text');
+        if (!state.expression || state.justEvaluated) {
+          previewDisplay.textContent = '';
+          return;
+        }
+
+        const hasOperatorOrFn = /[+−×÷^%√π(a-z]/i.test(state.expression);
+        if (!hasOperatorOrFn) {
+          previewDisplay.textContent = '';
+          return;
+        }
+
+        const res = evaluateExpression(state.expression);
+        if (res.ok) {
+          const formatted = formatNumber(res.value);
+          previewDisplay.textContent = formatted !== null ? formatted : '';
+        } else {
+          previewDisplay.textContent = '';
+        }
+      }
+
+      // Render History
+      function renderHistory() {
+        if (state.history.length === 0) {
+          historyList.innerHTML = '<div class="history-empty">No calculations yet.<br />Your recent results will appear here.</div>';
+          return;
+        }
+
+        historyList.innerHTML = state.history
+          .map((item, idx) => `
+            <button class="history-item" type="button" data-history-index="${idx}">
+              <div class="history-expr">${item.expr}</div>
+              <div class="history-res">= ${item.result}</div>
+            </button>
+          `)
+          .join('');
+      }
+
+      // Trigger the Iconic OnePlus "Never Settle" 1+= Easter Egg
+      function triggerNeverSettle() {
+        state.easterEggOpen = true;
+        playClick('easter');
+        neverSettleOverlay.classList.add('active');
+      }
+
+      function dismissNeverSettle() {
+        if (!state.easterEggOpen) return;
+        state.easterEggOpen = false;
+        neverSettleOverlay.classList.remove('active');
+        state.expression = '';
+        state.lastEvaluatedExpr = '1+';
+        state.justEvaluated = false;
+        renderDisplay();
+      }
+
+      // Input handlers
+      function appendValue(val) {
+        if (state.easterEggOpen) {
+          dismissNeverSettle();
+        }
+
+        const isOp = OPERATORS.includes(val);
+
+        if (state.justEvaluated) {
+          if (isOp || val === '%') {
+            // Continue calculation from result
+            state.justEvaluated = false;
+          } else {
+            // Start fresh
+            state.expression = '';
+            state.lastEvaluatedExpr = '';
+            state.justEvaluated = false;
+          }
+        }
+
+        const expr = state.expression;
+        const lastChar = expr.slice(-1);
+
+        if (isOp) {
+          if (!expr) {
+            if (val === '−') {
+              state.expression = '−';
+              renderDisplay();
+            }
+            return;
+          }
+          if (OPERATORS.includes(lastChar)) {
+            // Replace previous operator
+            state.expression = expr.slice(0, -1) + val;
+            renderDisplay();
+            return;
+          }
+          if (lastChar === '(' && val !== '−') return;
+        }
+
+        if (val === '.') {
+          // Prevent multiple dots in current number segment
+          const segments = expr.split(/[+−×÷^()%]/);
+          const currentSeg = segments[segments.length - 1];
+          if (currentSeg.includes('.')) return;
+          if (!currentSeg || currentSeg === '') {
+            state.expression += '0.';
+            renderDisplay();
+            return;
+          }
+        }
+
+        if (val === '%' && (!expr || OPERATORS.includes(lastChar) || lastChar === '(')) {
+          return;
+        }
+
+        // Prevent leading double zeros like 00
+        if (val === '0' && expr === '0') return;
+        if (/[1-9]/.test(val) && expr === '0') {
+          state.expression = val;
+          renderDisplay();
+          return;
+        }
+
+        state.expression += val;
+        renderDisplay();
+      }
+
+      function appendScientific(token) {
+        if (state.easterEggOpen) dismissNeverSettle();
+        if (state.justEvaluated) {
+          if (token === '^') {
+            state.justEvaluated = false;
+          } else {
+            state.expression = '';
+            state.lastEvaluatedExpr = '';
+            state.justEvaluated = false;
+          }
+        }
+        state.expression += token;
+        renderDisplay();
+      }
+
+      function handleClear() {
+        state.expression = '';
+        state.lastEvaluatedExpr = '';
+        state.justEvaluated = false;
+        previewDisplay.classList.remove('error-text');
+        renderDisplay();
+      }
+
+      function handleBackspace() {
+        if (state.easterEggOpen) {
+          dismissNeverSettle();
+          return;
+        }
+        if (state.justEvaluated) {
+          handleClear();
+          return;
+        }
+        // Remove multi-char function names cleanly (e.g., sin(, cos(, tan(, log(, ln(, √()
+        const fnMatch = state.expression.match(/(sin|cos|tan|log|ln|√)\($/);
+        if (fnMatch) {
+          state.expression = state.expression.slice(0, -fnMatch[0].length);
+        } else {
+          state.expression = state.expression.slice(0, -1);
+        }
+        renderDisplay();
+      }
+
+      function handleSignToggle() {
+        if (!state.expression) {
+          state.expression = '−';
+          renderDisplay();
+          return;
+        }
+        if (state.justEvaluated) {
+          state.justEvaluated = false;
+        }
+        if (state.expression.startsWith('−')) {
+          state.expression = state.expression.slice(1);
+        } else {
+          state.expression = '−' + state.expression;
+        }
+        renderDisplay();
+      }
+
+      function handleEquals() {
+        if (state.easterEggOpen) {
+          dismissNeverSettle();
+          return;
+        }
+
+        const cleaned = state.expression.replace(/\s+/g, '');
+
+        // ICONIC ONEPLUS EASTER EGG: 1 + = -> NEVER SETTLE
+        if (cleaned === '1+') {
+          triggerNeverSettle();
+          return;
+        }
+
+        if (!cleaned) return;
+
+        const res = evaluateExpression(state.expression);
+        if (!res.ok) {
+          previewDisplay.classList.add('error-text');
+          previewDisplay.textContent = res.error || 'Format error';
+          return;
+        }
+
+        const formatted = formatNumber(res.value);
+        if (formatted === null) {
+          previewDisplay.classList.add('error-text');
+          previewDisplay.textContent = 'Out of range';
+          return;
+        }
+
+        // Save to history
+        state.history.unshift({
+          expr: state.expression,
+          result: formatted
+        });
+        if (state.history.length > 30) state.history.pop();
+        renderHistory();
+
+        state.lastEvaluatedExpr = state.expression + ' =';
+        state.expression = stripCommas(formatted);
+        state.justEvaluated = true;
+        renderDisplay();
+      }
+
+      // Main keypad delegation
+      mainGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const val = btn.dataset.value;
+
+        if (action === 'clear') {
+          playClick('op');
+          handleClear();
+        } else if (action === 'backspace') {
+          playClick('op');
+          handleBackspace();
+        } else if (action === 'sign') {
+          playClick('num');
+          handleSignToggle();
+        } else if (action === 'equals') {
+          playClick('eq');
+          handleEquals();
+        } else if (val !== undefined) {
+          playClick(OPERATORS.includes(val) || val === '%' ? 'op' : 'num');
+          appendValue(val);
+        }
+      });
+
+      // Scientific keypad delegation
+      sciGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const token = btn.dataset.sci;
+        if (token) {
+          playClick('op');
+          appendScientific(token);
+        }
+      });
+
+      // Toggle Scientific Mode
+      btnSci.addEventListener('click', () => {
+        state.sciOpen = !state.sciOpen;
+        calcShell.classList.toggle('sci-open', state.sciOpen);
+        btnSci.classList.toggle('active', state.sciOpen);
+        playClick('op');
+      });
+
+      // Angle Mode toggle (DEG / RAD)
+      btnAngle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.angleMode = state.angleMode === 'DEG' ? 'RAD' : 'DEG';
+        btnAngle.textContent = state.angleMode;
+        playClick('op');
+        renderDisplay();
+      });
+
+      // Sound toggle
+      function updateSoundIcon() {
+        if (state.soundEnabled) {
+          soundIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>';
+        } else {
+          soundIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+        }
+      }
+
+      btnSound.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        updateSoundIcon();
+        showToast(state.soundEnabled ? 'Key sound on' : 'Key sound muted');
+      });
+
+      // Theme toggle (Dark / Light)
+      function updateThemeIcon() {
+        if (state.theme === 'dark') {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+        } else {
+          themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+      }
+
+      btnTheme.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        updateThemeIcon();
+        playClick('op');
+        try {
+          localStorage.setItem('op_calc_theme', state.theme);
+        } catch (e) {
+          // Ignore
+        }
+      });
+
+      // History drawer controls
+      btnHistory.addEventListener('click', () => {
+        historyDrawer.classList.add('open');
+        playClick('op');
+      });
+
+      btnCloseHistory.addEventListener('click', () => {
+        historyDrawer.classList.remove('open');
+        playClick('op');
+      });
+
+      btnClearHistory.addEventListener('click', () => {
+        state.history = [];
+        renderHistory();
+        playClick('op');
+        showToast('History cleared');
+      });
+
+      historyList.addEventListener('click', (e) => {
+        const item = e.target.closest('.history-item');
+        if (!item) return;
+        const idx = parseInt(item.dataset.historyIndex, 10);
+        const entry = state.history[idx];
+        if (!entry) return;
+        state.expression = stripCommas(entry.result);
+        state.lastEvaluatedExpr = entry.expr + ' =';
+        state.justEvaluated = false;
+        historyDrawer.classList.remove('open');
+        renderDisplay();
+        playClick('num');
+      });
+
+      // Dismiss Never Settle overlay
+      btnDismissNS.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playClick('op');
+        dismissNeverSettle();
+      });
+
+      neverSettleOverlay.addEventListener('click', () => {
+        playClick('op');
+        dismissNeverSettle();
+      });
+
+      // Copy expression/result on clicking display
+      displayArea.addEventListener('click', () => {
+        const textToCopy = state.expression || '0';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy)
+            .then(() => showToast('Copied ' + textToCopy))
+            .catch(() => fallbackCopy(textToCopy));
+        } else {
+          fallbackCopy(textToCopy);
+        }
+      });
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied ' + text);
+        } catch (e) {
+          showToast('Copy unavailable');
+        }
+      }
+
+      // Full Keyboard Support
+      window.addEventListener('keydown', (e) => {
+        if (historyDrawer.classList.contains('open')) {
+          if (e.key === 'Escape') historyDrawer.classList.remove('open');
+          return;
+        }
+
+        if (state.easterEggOpen) {
+          e.preventDefault();
+          dismissNeverSettle();
+          return;
+        }
+
+        const k = e.key;
+        if (/^[0-9.]$/.test(k)) {
+          e.preventDefault();
+          playClick('num');
+          appendValue(k);
+        } else if (k === '+') {
+          e.preventDefault();
+          playClick('op');
+          appendValue('+');
+        } else if (k === '-') {
+          e.preventDefault();
+          playClick('op');
+          appendValue('−');
+        } else if (k === '*') {
+          e.preventDefault();
+          playClick('op');
+          appendValue('×');
+        } else if (k === '/') {
+          e.preventDefault();
+          playClick('op');
+          appendValue('÷');
+        } else if (k === '%') {
+          e.preventDefault();
+          playClick('op');
+          appendValue('%');
+        } else if (k === '^') {
+          e.preventDefault();
+          playClick('op');
+          appendScientific('^');
+        } else if (k === '(' || k === ')') {
+          e.preventDefault();
+          playClick('op');
+          appendScientific(k);
+        } else if (k === 'Enter' || k === '=') {
+          e.preventDefault();
+          playClick('eq');
+          handleEquals();
+        } else if (k === 'Backspace') {
+          e.preventDefault();
+          playClick('op');
+          handleBackspace();
+        } else if (k === 'Escape' || k === 'Delete') {
+          e.preventDefault();
+          playClick('op');
+          handleClear();
+        }
+      });
+
+      // Init UI
+      updateThemeIcon();
+      updateSoundIcon();
+      renderDisplay();
+      renderHistory();
+    })();
+  </script>
+</body>
+</html>
